@@ -1,0 +1,179 @@
+.section {
+  background-color: var(--bg-primary);
+  padding: 100px 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.preTitle {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: 40px;
+  margin-top: 8px;
+  letter-spacing: 0.05em;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  border-bottom: 1px solid var(--border-color);
+  padding: 40px 0;
+  transition: var(--transition-smooth);
+}
+
+.item:hover {
+  background-color: rgba(255, 255, 255, 0.01);
+}
+
+.itemMain {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.itemHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.itemName {
+  font-size: 32px;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+
+.itemPrice {
+  font-size: 36px;
+  font-family: var(--font-serif);
+  font-weight: 300;
+}
+
+.itemDesc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 800px;
+}
+
+.itemFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.itemDuration {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+}
+
+.bookBtn {
+  border: 1px solid var(--text-primary);
+  color: var(--text-primary);
+  background-color: transparent;
+  padding: 10px 24px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  transition: var(--transition-smooth);
+}
+
+.bookBtn:hover {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+}
+
+@media (max-width: 768px) {
+  .itemName {
+    font-size: 26px;
+  }
+  
+  .itemPrice {
+    font-size: 28px;
+  }
+  
+  .itemDesc {
+    font-size: 13px;
+  }
+  
+  .section {
+    padding: 60px 0;
+  }
+}
+
+/* ── Why Choose Us ───────────────────────────────────────────── */
+.whySection {
+  padding-bottom: 20px;
+}
+
+.whyGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.whyCard {
+  border: 1px solid var(--border-color);
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: var(--transition-smooth);
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.whyCard:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+  transform: translateY(-4px);
+}
+
+.whyIcon {
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.whyCard h3 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.whyCard p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+@media (max-width: 1024px) {
+  .whyGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .whyGrid {
+    grid-template-columns: 1fr;
+  }
+  .whyCard {
+    padding: 28px 20px;
+  }
+}

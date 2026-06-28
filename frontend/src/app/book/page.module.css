@@ -1,0 +1,691 @@
+.pageContainer {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+}
+
+.main {
+  flex: 1;
+  padding-top: 120px; /* offset navbar height */
+  padding-bottom: 80px;
+}
+
+.bookingCard {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 50px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 30px;
+}
+
+.title {
+  font-size: 36px;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* Steps Indicator */
+.stepsIndicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 30px;
+  gap: 15px;
+}
+
+.stepIndicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0.4;
+  transition: var(--transition-smooth);
+}
+
+.stepIndicator.active {
+  opacity: 1;
+}
+
+.stepNum {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+}
+
+.active .stepNum {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+}
+
+.stepLabel {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+.stepConnector {
+  height: 1px;
+  width: 40px;
+  background-color: var(--border-color);
+}
+
+.active + .stepConnector {
+  background-color: var(--border-color-heavy);
+}
+
+/* Alert Messages */
+.errorMessage {
+  background-color: rgba(198, 40, 40, 0.15);
+  border: 1px solid rgba(198, 40, 40, 0.3);
+  color: #e57373;
+  padding: 15px;
+  margin-bottom: 25px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.successMessage {
+  background-color: rgba(46, 125, 50, 0.15);
+  border: 1px solid rgba(46, 125, 50, 0.3);
+  color: #81c784;
+  padding: 15px;
+  margin-bottom: 25px;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Steps Layout */
+.stepContent {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.sectionHeading {
+  font-size: 18px;
+  letter-spacing: 0.05em;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  border-left: 2px solid var(--text-primary);
+  padding-left: 12px;
+}
+
+/* Barbers selection */
+.barbersGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.barberCard {
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.barberCard:hover {
+  border-color: var(--border-color-heavy);
+  transform: translateY(-2px);
+}
+
+.selectedBarber {
+  border-color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 0 0 1px var(--text-primary);
+}
+
+.barberAvatarPlaceholder {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  margin-bottom: 15px;
+}
+
+.selectedBarber .barberAvatarPlaceholder {
+  color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.barberName {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.barberSpecialty {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+/* Services selection */
+.servicesList {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.serviceItem {
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  padding: 20px;
+  display: flex;
+  gap: 20px;
+  cursor: pointer;
+  align-items: flex-start;
+  transition: var(--transition-smooth);
+}
+
+.serviceItem:hover {
+  border-color: var(--border-color-heavy);
+}
+
+.selectedService {
+  border-color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.serviceCheckbox {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border-color-heavy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: var(--transition-smooth);
+}
+
+.selectedService .serviceCheckbox {
+  background-color: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--bg-primary);
+}
+
+.serviceDetails {
+  flex: 1;
+}
+
+.serviceHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+
+.serviceName {
+  font-size: 20px;
+}
+
+.servicePrice {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: var(--text-primary);
+}
+
+.serviceDesc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.serviceDuration {
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Summary Footer for Step 1 */
+.footerSummary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border-color);
+  padding-top: 30px;
+  margin-top: 40px;
+}
+
+.summaryStats {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.summaryStats span {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.summaryTotal {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  color: var(--text-primary);
+}
+
+/* Form Styles */
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex: 1;
+}
+
+.formRow {
+  display: flex;
+  gap: 20px;
+}
+
+.formLabel {
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.formInput {
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  padding: 14px 18px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 14px;
+  width: 100%;
+  transition: var(--transition-smooth);
+}
+
+.formInput:focus {
+  outline: none;
+  border-color: var(--border-color-heavy);
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.formInput[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+/* Step 2 compact list */
+.servicesListCompact {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 35px;
+}
+
+.serviceItemCompact {
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.serviceItemCompact:hover {
+  border-color: var(--border-color-heavy);
+}
+
+.selectedCompact {
+  background-color: rgba(255, 255, 255, 0.02);
+  border-color: var(--border-color-heavy);
+}
+
+.compactCheckbox {
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--border-color-heavy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.selectedCompact .compactCheckbox {
+  background-color: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--bg-primary);
+}
+
+.compactName {
+  font-size: 14px;
+  flex: 1;
+}
+
+.compactPrice {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Time Slot grid */
+.timeSlotsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.timeSlotBtn {
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  padding: 15px 10px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  transition: var(--transition-smooth);
+}
+
+.timeSlotBtn:hover:not(:disabled) {
+  border-color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.selectedTimeSlot {
+  background-color: var(--text-primary) !important;
+  color: var(--bg-primary) !important;
+  border-color: var(--text-primary) !important;
+}
+
+.bookedTimeSlot {
+  opacity: 0.25;
+  cursor: not-allowed;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-color: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.bookedLabel {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 2px;
+  opacity: 0.7;
+}
+
+.barberStatusText {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 15px;
+}
+
+/* Overview Summary Card */
+.bookingOverviewCard {
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px dashed var(--border-color);
+  padding: 20px;
+}
+
+.bookingOverviewCard h3 {
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 15px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+}
+
+.summaryDetailRow {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.summaryDetailRow span {
+  color: var(--text-secondary);
+}
+
+.summaryDetailRow strong {
+  color: var(--text-primary);
+}
+
+.highlightText {
+  color: #81c784 !important;
+}
+
+/* Actions Row / Navigation buttons */
+.actionsRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 30px;
+  margin-top: 35px;
+}
+
+.continueBtn,
+.confirmBtn {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  padding: 16px 32px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: var(--transition-smooth);
+}
+
+.continueBtn:hover,
+.confirmBtn:hover:not(:disabled) {
+  background-color: transparent;
+  color: var(--text-primary);
+  box-shadow: inset 0 0 0 1px var(--text-primary);
+}
+
+.confirmBtn:disabled {
+  background-color: var(--text-muted);
+  color: var(--bg-primary);
+  cursor: not-allowed;
+}
+
+.backBtn {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  padding: 16px 32px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: var(--transition-smooth);
+}
+
+.backBtn:hover {
+  background-color: var(--bg-tertiary);
+  border-color: var(--border-color-heavy);
+}
+
+/* Spinner and structure */
+.loadingSpinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+.footer {
+  border-top: 1px solid var(--border-color);
+  padding: 40px 0;
+  background-color: var(--bg-primary);
+}
+
+.footerContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.copyright {
+  text-transform: uppercase;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .bookingCard {
+    padding: 30px 20px;
+  }
+  .formRow {
+    flex-direction: column;
+    gap: 0;
+  }
+  .stepsIndicator {
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .stepConnector {
+    display: none;
+  }
+  .footerSummary {
+    flex-direction: column;
+    gap: 20px;
+    align-items: stretch;
+    text-align: center;
+  }
+  .actionsRow {
+    flex-direction: column-reverse;
+  }
+}
+
+/* Payment & QR Screen Styling */
+.paymentInfoText {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.paymentContainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 30px;
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  padding: 30px;
+}
+
+.qrCodePlaceholder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-primary);
+  padding: 30px;
+}
+
+.qrIconContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  color: var(--text-primary);
+}
+
+.qrLabel {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.paymentForm {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.screenshotPreviewContainer {
+  margin-top: 20px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 15px;
+}
+
+.previewLabel {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.screenshotPreview {
+  width: 100%;
+  max-height: 250px;
+  object-fit: contain;
+  border: 1px solid var(--border-color-heavy);
+}
+
+.barberOnLeave {
+  opacity: 0.3;
+  cursor: not-allowed;
+  border-color: transparent;
+}
+
+.barberOnLeave:hover {
+  transform: none;
+  border-color: transparent;
+}
+
+@media (max-width: 768px) {
+  .paymentContainer {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 15px;
+  }
+}
