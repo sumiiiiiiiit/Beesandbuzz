@@ -83,10 +83,12 @@ function BookingContent() {
     const serviceParam = searchParams.get('serviceId');
     const barberParam = searchParams.get('barberId');
 
-    if (barberParam) {
+    const activeBarbers = barbers.filter(b => b.status === 'Present');
+
+    if (barberParam && activeBarbers.some((b) => b._id === barberParam)) {
       setSelectedBarberId(barberParam);
-    } else if (barbers.length > 0 && !selectedBarberId) {
-      setSelectedBarberId(barbers[0]._id);
+    } else if (activeBarbers.length > 0 && (!selectedBarberId || !activeBarbers.some((b) => b._id === selectedBarberId))) {
+      setSelectedBarberId(activeBarbers[0]._id);
     }
 
     if (serviceParam && services.some((s) => s._id === serviceParam)) {
@@ -233,7 +235,7 @@ function BookingContent() {
             {/* Steps Rendering */}
             {step === 1 && (
               <StepBarberService
-                barbers={barbers}
+                barbers={barbers.filter(b => b.status === 'Present')}
                 services={services}
                 selectedBarberId={selectedBarberId}
                 setSelectedBarberId={setSelectedBarberId}

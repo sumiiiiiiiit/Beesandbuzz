@@ -271,38 +271,28 @@ export default function AdminDashboard() {
                         {activeBooking ? (
                           <>
                             <span className={`${styles.timeslotStatus} ${isBlocked ? styles.timeslotStatusBlocked : styles.timeslotStatusBooked}`}>
-                              {isBlocked ? 'Blocked (Admin)' : `Booked: ${activeBooking.customerName}`}
+                              {isBlocked ? 'Booked (Admin)' : `Booked: ${activeBooking.customerName}`}
                             </span>
                             <div className={styles.timeslotActions}>
-                              {isBlocked ? (
-                                <button
-                                  disabled={actionLoading}
-                                  onClick={() => handleBookingStateChange(activeBooking._id, { status: 'Cancelled' })}
-                                  className={`${styles.timeslotActionBtn} ${styles.unblockBtn}`}
-                                >
-                                  UNBLOCK
-                                </button>
-                              ) : (
-                                <button
-                                  disabled={actionLoading}
-                                  onClick={() => handleBookingStateChange(activeBooking._id, { status: 'Cancelled' })}
-                                  className={`${styles.timeslotActionBtn} ${styles.cancelBtn}`}
-                                >
-                                  CANCEL APPOINTMENT
-                                </button>
-                              )}
+                              <button
+                                disabled={actionLoading}
+                                onClick={() => handleBookingStateChange(activeBooking._id, { status: 'Cancelled' })}
+                                className={`${styles.timeslotActionBtn} ${styles.cancelBtn}`}
+                              >
+                                MAKE AVAILABLE
+                              </button>
                             </div>
                           </>
                         ) : (
                           <>
-                            <span className={`${styles.timeslotStatus} ${styles.timeslotStatusFree}`}>Free</span>
+                            <span className={`${styles.timeslotStatus} ${styles.timeslotStatusFree}`}>Available</span>
                             <div className={styles.timeslotActions}>
                               <button
                                 disabled={actionLoading}
                                 onClick={() => handleBlockSlot(timeslotsBarber._id, timeslotsDate, slot.value)}
                                 className={`${styles.timeslotActionBtn} ${styles.blockBtn}`}
                               >
-                                BLOCK SLOT
+                                BOOK
                               </button>
                             </div>
                           </>
