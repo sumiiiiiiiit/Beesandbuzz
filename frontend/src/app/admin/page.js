@@ -68,7 +68,6 @@ export default function Admin() {
 
           <form onSubmit={handleSubmit} className={styles.loginForm}>
             <div className={styles.formGroup}>
-              <label className={styles.formLabel}>EMAIL ADDRESS</label>
               <input
                 type="email"
                 required
@@ -80,7 +79,6 @@ export default function Admin() {
             </div>
 
             <div className={styles.formGroup}>
-              <label className={styles.formLabel}>PASSWORD</label>
               <input
                 type="password"
                 required
