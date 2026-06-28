@@ -6,6 +6,7 @@ export default function BarbersPanel({
   barbers,
   handleBarberStatusChange,
   onViewBookingsClick,
+  onShowTimeslotsClick,
   styles
 }) {
   return (
@@ -25,17 +26,26 @@ export default function BarbersPanel({
             <div className={styles.statusDropdownContainer}>
               <label className={styles.dropdownLabel}>AVAILABILITY</label>
               <select
-                value={barber.status || 'Available'}
-                className={`${styles.barberStatusSelect} ${styles['barberStatus' + (barber.status || 'Available')]}`}
+                value={barber.status || 'Present'}
+                className={`${styles.barberStatusSelect} ${styles['barberStatus' + (barber.status || 'Present')]}`}
                 onChange={(e) => handleBarberStatusChange(barber._id, e.target.value)}
               >
-                <option value="Available">Available</option>
-                <option value="Busy">Busy</option>
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
                 <option value="On Leave">On Leave</option>
               </select>
             </div>
 
             <div className={styles.barberActions}>
+              {barber.status === 'Present' && (
+                <button
+                  onClick={() => onShowTimeslotsClick(barber)}
+                  className={styles.showTimeslotBtn}
+                  style={{ marginBottom: '8px' }}
+                >
+                  SHOW TIMESLOT
+                </button>
+              )}
               <button
                 onClick={() => onViewBookingsClick(barber._id)}
                 className={styles.filterBookingsBtn}

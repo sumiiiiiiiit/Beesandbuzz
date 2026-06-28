@@ -22,6 +22,9 @@ export default function AdminDashboard() {
   const [actionLoading, setActionLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
+  const [timeslotsBarber, setTimeslotsBarber] = useState(null);
+  const [timeslotsDate, setTimeslotsDate] = useState('');
+
   // Protect route
   useEffect(() => {
     if (!authLoading && !authorized) {
@@ -95,6 +98,44 @@ export default function AdminDashboard() {
     );
   };
 
+  const timeToMinutes = (timeStr) => {
+    if (!timeStr) return 0;
+    const [hours, minutes] = timeStr.split(':').map(Number);
+    return hours * 60 + minutes;
+  };
+
+  const handleBlockSlot = async (barberId, date, time) => {
+    if (services.length === 0) {
+      setErrorMsg('No services available to block slot.');
+      return;
+    }
+    setActionLoading(true);
+    try {
+      const data = await apiFetch('/api/bookings', {
+        method: 'POST',
+        body: JSON.stringify({
+          customerName: 'Blocked (Admin)',
+          customerEmail: 'admin@beesbuzz.com',
+          customerPhone: 'N/A',
+          barberId,
+          serviceIds: [services[0]._id],
+          date,
+          time,
+          paymentScreenshot: ''
+        })
+      });
+      if (data.booking) {
+        setBookings((prev) => [...prev, data.booking]);
+      } else {
+        await fetchData();
+      }
+    } catch (err) {
+      setErrorMsg(err.message || 'Failed to block slot.');
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
   if (authLoading || !authorized) {
     return (
       <div className={styles.pageContainer}>
@@ -165,6 +206,10 @@ export default function AdminDashboard() {
                     // but simple tab toggle is standard.
                     setActiveTab('bookings');
                   }}
+                  onShowTimeslotsClick={(barber) => {
+                    setTimeslotsBarber(barber);
+                    setTimeslotsDate(new Date().toLocaleDateString('en-CA'));
+                  }}
                   styles={styles}
                 />
               )}
@@ -172,6 +217,107 @@ export default function AdminDashboard() {
           )}
         </div>
       </main>
+
+      {/* TIMESLOTS MODAL */}
+      {timeslotsBarber && (
+        <div className={styles.modalOverlay} onClick={() => setTimeslotsBarber(null)}>
+          <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
+            <button className={styles.closeBtn} onClick={() => setTimeslotsBarber(null)}>
+              &times;
+            </button>
+            <h2 className={styles.modalTitle}>TIMESLOTS: {timeslotsBarber.name.toUpperCase()}</h2>
+            
+            <div className={styles.dateSelection}>
+              <label className={styles.filterLabel}>SELECT DATE</label>
+              <input
+                type="date"
+                className={styles.dateInput}
+                value={timeslotsDate}
+                onChange={(e) => setTimeslotsDate(e.target.value)}
+              />
+            </div>
+
+            {timeslotsDate ? (
+              <div className={styles.timeslotsList}>
+                {(() => {
+                  const slots = [];
+                  for (let mins = 540; mins <= 1110; mins += 30) {
+                    const hh = Math.floor(mins / 60);
+                    const mm = mins % 60;
+                    const value = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+                    const period = hh >= 12 ? 'PM' : 'AM';
+                    const displayHh = hh > 12 ? hh - 12 : hh === 0 ? 12 : hh;
+                    const label = `${String(displayHh).padStart(2, '0')}:${String(mm).padStart(2, '0')} ${period}`;
+                    slots.push({ value, label, mins });
+                  }
+
+                  return slots.map((slot) => {
+                    // Check if this slot overlaps with any active bookings
+                    const activeBooking = bookings.find(b => 
+                      b.barber?._id === timeslotsBarber._id &&
+                      b.date === timeslotsDate &&
+                      b.status !== 'Cancelled' &&
+                      (slot.mins < (timeToMinutes(b.time) + b.duration) && timeToMinutes(b.time) < slot.mins + 30)
+                    );
+
+                    const isBlocked = activeBooking && (
+                      activeBooking.customerName === 'Blocked (Admin)' || 
+                      activeBooking.customerEmail === 'admin@beesbuzz.com'
+                    );
+
+                    return (
+                      <div key={slot.value} className={styles.timeslotRow}>
+                        <span className={styles.timeslotTime}>{slot.label}</span>
+                        {activeBooking ? (
+                          <>
+                            <span className={`${styles.timeslotStatus} ${isBlocked ? styles.timeslotStatusBlocked : styles.timeslotStatusBooked}`}>
+                              {isBlocked ? 'Blocked (Admin)' : `Booked: ${activeBooking.customerName}`}
+                            </span>
+                            <div className={styles.timeslotActions}>
+                              {isBlocked ? (
+                                <button
+                                  disabled={actionLoading}
+                                  onClick={() => handleBookingStateChange(activeBooking._id, { status: 'Cancelled' })}
+                                  className={`${styles.timeslotActionBtn} ${styles.unblockBtn}`}
+                                >
+                                  UNBLOCK
+                                </button>
+                              ) : (
+                                <button
+                                  disabled={actionLoading}
+                                  onClick={() => handleBookingStateChange(activeBooking._id, { status: 'Cancelled' })}
+                                  className={`${styles.timeslotActionBtn} ${styles.cancelBtn}`}
+                                >
+                                  CANCEL APPOINTMENT
+                                </button>
+                              )}
+                            </div>
+                          </>
+                        ) : (
+                          <>
+                            <span className={`${styles.timeslotStatus} ${styles.timeslotStatusFree}`}>Free</span>
+                            <div className={styles.timeslotActions}>
+                              <button
+                                disabled={actionLoading}
+                                onClick={() => handleBlockSlot(timeslotsBarber._id, timeslotsDate, slot.value)}
+                                className={`${styles.timeslotActionBtn} ${styles.blockBtn}`}
+                              >
+                                BLOCK SLOT
+                              </button>
+                            </div>
+                          </>
+                        )}
+                      </div>
+                    );
+                  });
+                })()}
+              </div>
+            ) : (
+              <p style={{ fontStyle: 'italic', color: 'var(--text-muted)' }}>Please select a date to view timeslots.</p>
+            )}
+          </div>
+        </div>
+      )}
 
       <footer className={styles.footer}>
         <div className="container">

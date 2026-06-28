@@ -381,9 +381,9 @@
   font-weight: 500;
 }
 
-.barberStatusAvailable { color: #81c784; }
-.barberStatusBusy { color: #ffb74d; }
-.barberStatusOn\ Leave { color: #e57373; }
+.barberStatusPresent { color: #81c784; }
+.barberStatusAbsent { color: #e57373; }
+.barberStatusOn\ Leave { color: #ffb74d; }
 
 .barberActions {
   width: 100%;
@@ -745,3 +745,146 @@
     text-align: center;
   }
 }
+
+/* SHOW TIMESLOTS BUTTON */
+.showTimeslotBtn {
+  width: 100%;
+  padding: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid var(--text-primary);
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  transition: var(--transition-smooth);
+  cursor: pointer;
+}
+
+.showTimeslotBtn:hover {
+  background-color: transparent;
+  color: var(--text-primary);
+}
+
+/* TIMESLOT MODAL SPECIFIC STYLING */
+.dateSelection {
+  margin-bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 250px;
+}
+
+.dateInput {
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  padding: 10px 14px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 14px;
+  width: 100%;
+}
+
+.timeslotsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 450px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.timeslotRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  transition: var(--transition-smooth);
+}
+
+.timeslotRow:hover {
+  border-color: var(--border-color-heavy);
+}
+
+.timeslotTime {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  min-width: 90px;
+}
+
+.timeslotStatus {
+  font-size: 13px;
+  flex-grow: 1;
+  margin-left: 20px;
+  color: var(--text-secondary);
+}
+
+.timeslotStatusFree {
+  color: #81c784;
+  font-weight: 500;
+}
+
+.timeslotStatusBooked {
+  color: var(--text-muted);
+}
+
+.timeslotStatusBlocked {
+  color: #ffb74d;
+  font-weight: 500;
+}
+
+.timeslotActions {
+  display: flex;
+  gap: 10px;
+}
+
+.timeslotActionBtn {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  transition: var(--transition-smooth);
+  cursor: pointer;
+}
+
+.blockBtn {
+  background-color: transparent;
+  border-color: #81c784;
+  color: #81c784;
+}
+
+.blockBtn:hover {
+  background-color: #81c784;
+  color: var(--bg-primary);
+}
+
+.unblockBtn {
+  background-color: transparent;
+  border-color: #ffb74d;
+  color: #ffb74d;
+}
+
+.unblockBtn:hover {
+  background-color: #ffb74d;
+  color: var(--bg-primary);
+}
+
+.cancelBtn {
+  background-color: transparent;
+  border-color: #e57373;
+  color: #e57373;
+}
+
+.cancelBtn:hover {
+  background-color: #e57373;
+  color: var(--bg-primary);
+}
+

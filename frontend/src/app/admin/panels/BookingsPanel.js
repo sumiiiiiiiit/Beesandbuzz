@@ -108,6 +108,7 @@ export default function BookingsPanel({
               <th>BARBER</th>
               <th>SERVICES</th>
               <th>DATE &amp; TIME</th>
+              <th>PAYMENT PROOF</th>
               <th>STATUS</th>
               <th>PAYMENT</th>
               <th>ACTIONS</th>
@@ -116,7 +117,7 @@ export default function BookingsPanel({
           <tbody>
             {filteredBookings.length === 0 ? (
               <tr>
-                <td colSpan="8" className={styles.emptyCell}>
+                <td colSpan="9" className={styles.emptyCell}>
                   No bookings found matching filters.
                 </td>
               </tr>
@@ -141,6 +142,25 @@ export default function BookingsPanel({
                     <span className={styles.timeBadge}>
                       {b.time} - {b.endTime}
                     </span>
+                  </td>
+                  <td>
+                    {b.paymentScreenshot ? (
+                      <img
+                        src={`${API_BASE}${b.paymentScreenshot}`}
+                        alt="Proof"
+                        style={{
+                          width: '40px',
+                          height: '40px',
+                          objectFit: 'cover',
+                          cursor: 'pointer',
+                          border: '1px solid var(--border-color)',
+                          borderRadius: '2px'
+                        }}
+                        onClick={() => window.open(`${API_BASE}${b.paymentScreenshot}`)}
+                      />
+                    ) : (
+                      <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>No Proof</span>
+                    )}
                   </td>
                   <td>
                     <span className={`${styles.statusBadge} ${styles['status' + b.status]}`}>
