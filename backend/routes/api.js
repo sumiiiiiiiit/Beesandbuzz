@@ -106,8 +106,8 @@ router.post('/bookings', async (req, res) => {
     if (!barber) {
       return res.status(404).json({ message: 'Barber not found.' });
     }
-    if (barber.status === 'On Leave') {
-      return res.status(400).json({ message: 'This barber is currently on leave.' });
+    if (barber.status !== 'Present') {
+      return res.status(400).json({ message: `${barber.name} is not available for bookings today.` });
     }
 
     // 2. Fetch selected services and sum up total duration in minutes
@@ -185,7 +185,25 @@ router.post('/bookings', async (req, res) => {
   }
 });
 
-// GET /api/bookings — Return all bookings with optional filters: barberId, date, status (Admin only)
+// GET /api/bookings/public — Return bookings for a specific barber+date (public, for slot availability checks)
+router.get('/bookings/public', async (req, res) => {
+  try {
+    const { barberId, date } = req.query;
+    if (!barberId || !date) {
+      return res.status(400).json({ message: 'barberId and date query params are required.' });
+    }
+    const bookings = await Booking.find({
+      barber: barberId,
+      date,
+      status: { $nin: ['Cancelled'] }
+    }).select('time endTime duration status');
+    res.json(bookings);
+  } catch (error) {
+    res.status(500).json({ message: 'Error retrieving bookings', error: error.message });
+  }
+});
+
+// GET /api/bookings — Return all bookings with optional filters (Admin only)
 router.get('/bookings', auth, async (req, res) => {
   try {
     const { barberId, date, status } = req.query;
@@ -240,8 +258,8 @@ router.put('/bookings/:id', auth, async (req, res) => {
     if (barberId || serviceIds || date || time) {
       const barber = await Barber.findById(targetBarberId);
       if (!barber) return res.status(404).json({ message: 'Barber not found.' });
-      if (barber.status === 'On Leave' && status !== 'Cancelled') {
-        return res.status(400).json({ message: 'This barber is currently on leave.' });
+      if (barber.status !== 'Present' && status !== 'Cancelled') {
+        return res.status(400).json({ message: `${barber.name} is not available for bookings.` });
       }
 
       const dbServices = await Service.find({ _id: { $in: targetServiceIds } });

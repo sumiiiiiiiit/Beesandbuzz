@@ -19,6 +19,13 @@ export default function BookingsPanel({
   const [selectedBooking, setSelectedBooking] = useState(null);
   const [isRescheduling, setIsRescheduling] = useState(false);
 
+  // Keep selected booking in sync when the bookings array is updated by parent
+  React.useEffect(() => {
+    if (!selectedBooking) return;
+    const updated = bookings.find(b => b._id === selectedBooking._id);
+    if (updated) setSelectedBooking(updated);
+  }, [bookings]);
+
   // Apply filters
   const filteredBookings = bookings.filter((b) => {
     const dateMatch = !filterDate || b.date === filterDate;
@@ -29,12 +36,7 @@ export default function BookingsPanel({
 
   const handleStateChangeLocal = async (bookingId, payload) => {
     await handleBookingStateChange(bookingId, payload);
-    // If updating the currently open booking in details, update it locally too
-    if (selectedBooking && selectedBooking._id === bookingId) {
-      // Find the updated booking from the list after dashboard updates it,
-      // or construct it from the response. We can update it inline.
-      setSelectedBooking((prev) => ({ ...prev, ...payload }));
-    }
+    // Parent updates `bookings` array — the useEffect above will sync selectedBooking
   };
 
   const handleRescheduleSuccess = (updatedBooking) => {

@@ -17,17 +17,17 @@ export default function StepBarberService({
   return (
     <div className={styles.stepContent}>
       <h2 className={styles.sectionHeading}>1. SELECT BARBER</h2>
-      <div className={styles.barbersGrid}>
-        {barbers.map((barber) => {
-          const isLeave = barber.status === 'On Leave';
-          const isBusy = barber.status === 'Busy';
-          return (
+      {barbers.length === 0 ? (
+        <p style={{ color: 'var(--text-secondary)', fontStyle: 'italic', padding: '20px 0' }}>
+          No barbers are currently available. Please check back later.
+        </p>
+      ) : (
+        <div className={styles.barbersGrid}>
+          {barbers.map((barber) => (
             <div
               key={barber._id}
-              className={`${styles.barberCard} ${
-                selectedBarberId === barber._id ? styles.selectedBarber : ''
-              } ${isLeave ? styles.barberOnLeave : ''}`}
-              onClick={() => !isLeave && setSelectedBarberId(barber._id)}
+              className={`${styles.barberCard} ${selectedBarberId === barber._id ? styles.selectedBarber : ''}`}
+              onClick={() => setSelectedBarberId(barber._id)}
             >
               <div className={styles.barberAvatarPlaceholder}>
                 <svg
@@ -44,14 +44,12 @@ export default function StepBarberService({
               </div>
               <div className={styles.barberInfo}>
                 <h3 className={styles.barberName}>{barber.name}</h3>
-                <span className={styles.barberSpecialty}>
-                  {isLeave ? 'ON LEAVE' : isBusy ? 'BUSY' : barber.specialty}
-                </span>
+                <span className={styles.barberSpecialty}>{barber.specialty}</span>
               </div>
             </div>
-          );
-        })}
-      </div>
+          ))}
+        </div>
+      )}
 
       <h2 className={styles.sectionHeading} style={{ marginTop: '2.5rem' }}>
         2. SELECT SERVICES

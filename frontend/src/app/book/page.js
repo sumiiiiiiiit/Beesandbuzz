@@ -107,8 +107,8 @@ function BookingContent() {
 
     async function fetchBookings() {
       try {
-        const bookings = await apiFetch(`/api/bookings?barberId=${selectedBarberId}&date=${selectedDate}`);
-        // Filter out Cancelled bookings
+        // Use public endpoint — no auth token needed for slot availability
+        const bookings = await apiFetch(`/api/bookings/public?barberId=${selectedBarberId}&date=${selectedDate}`);
         setExistingBookings(bookings.filter((b) => b.status !== 'Cancelled'));
       } catch (err) {
         setErrorMsg('Error loading slots availability.');

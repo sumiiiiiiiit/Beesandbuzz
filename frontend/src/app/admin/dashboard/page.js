@@ -109,28 +109,30 @@ export default function AdminDashboard() {
       setErrorMsg('No services available to block slot.');
       return;
     }
+    // Use the shortest duration service to minimise blocked time (e.g. 30-min Beard Trim)
+    const shortestService = [...services].sort((a, b) => a.duration - b.duration)[0];
     setActionLoading(true);
     try {
       const data = await apiFetch('/api/bookings', {
         method: 'POST',
         body: JSON.stringify({
-          customerName: 'Blocked (Admin)',
+          customerName: '[Blocked by Admin]',
           customerEmail: 'admin@beesbuzz.com',
-          customerPhone: 'N/A',
+          customerPhone: '0000000000',
           barberId,
-          serviceIds: [services[0]._id],
+          serviceIds: [shortestService._id],
           date,
-          time,
-          paymentScreenshot: ''
+          time
         })
       });
       if (data.booking) {
+        // Inject the new blocked booking into local state so the modal updates instantly
         setBookings((prev) => [...prev, data.booking]);
       } else {
         await fetchData();
       }
     } catch (err) {
-      setErrorMsg(err.message || 'Failed to block slot.');
+      setErrorMsg(err.message || 'Failed to book slot.');
     } finally {
       setActionLoading(false);
     }
@@ -252,26 +254,27 @@ export default function AdminDashboard() {
                   }
 
                   return slots.map((slot) => {
-                    // Check if this slot overlaps with any active bookings
-                    const activeBooking = bookings.find(b => 
+                    const slotStart = slot.mins;
+                    const slotEnd = slotStart + 30; // Each display slot is 30 min wide
+
+                    // True interval overlap: slotStart < bookingEnd && bookingStart < slotEnd
+                    const activeBooking = bookings.find(b =>
                       b.barber?._id === timeslotsBarber._id &&
                       b.date === timeslotsDate &&
                       b.status !== 'Cancelled' &&
-                      (slot.mins < (timeToMinutes(b.time) + b.duration) && timeToMinutes(b.time) < slot.mins + 30)
+                      slotStart < (timeToMinutes(b.time) + (b.duration || 30)) &&
+                      timeToMinutes(b.time) < slotEnd
                     );
 
-                    const isBlocked = activeBooking && (
-                      activeBooking.customerName === 'Blocked (Admin)' || 
-                      activeBooking.customerEmail === 'admin@beesbuzz.com'
-                    );
+                    const isAdminBlock = activeBooking?.customerName === '[Blocked by Admin]';
 
                     return (
                       <div key={slot.value} className={styles.timeslotRow}>
                         <span className={styles.timeslotTime}>{slot.label}</span>
                         {activeBooking ? (
                           <>
-                            <span className={`${styles.timeslotStatus} ${isBlocked ? styles.timeslotStatusBlocked : styles.timeslotStatusBooked}`}>
-                              {isBlocked ? 'Booked (Admin)' : `Booked: ${activeBooking.customerName}`}
+                            <span className={`${styles.timeslotStatus} ${isAdminBlock ? styles.timeslotStatusBlocked : styles.timeslotStatusBooked}`}>
+                              {isAdminBlock ? 'Booked (Admin)' : `Booked: ${activeBooking.customerName}`}
                             </span>
                             <div className={styles.timeslotActions}>
                               <button
